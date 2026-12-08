@@ -1,6 +1,6 @@
 // Validate parcel booking payload before any database call
 const validateParcel = (req, res, next) => {
-  const { destinationCity, weightKg, serviceType } = req.body;
+  const { destinationCity, weightKg, serviceType } = req.body || {};
 
   if (!destinationCity || typeof destinationCity !== 'string' || !destinationCity.trim()) {
     return res.status(400).json({

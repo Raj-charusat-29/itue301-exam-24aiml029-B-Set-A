@@ -8,7 +8,7 @@ const router = express.Router();
 // POST /api/v1/auth/register (public)
 router.post('/register', async (req, res, next) => {
   try {
-    const { name, email, password, phone } = req.body;
+    const { name, email, password, phone } = req.body || {};
 
     if (!password || typeof password !== 'string' || password.length < 1) {
       return res.status(400).json({
@@ -46,9 +46,9 @@ router.post('/register', async (req, res, next) => {
 // POST /api/v1/auth/login (public)
 router.post('/login', async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (!email || typeof email !== 'string' || !password || typeof password !== 'string') {
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password',

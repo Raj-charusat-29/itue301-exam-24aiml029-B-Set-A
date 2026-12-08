@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
+require('./listeners/notificationListener');
 const requestLogger = require('./middleware/requestLogger');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
@@ -17,7 +18,7 @@ connectDB();
 
 // Middleware order: requestLogger, cors, express.json, routers, notFound, errorHandler
 app.use(requestLogger);
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 
 app.get('/api/v1/health', (req, res) => {
