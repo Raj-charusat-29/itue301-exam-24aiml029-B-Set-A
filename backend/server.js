@@ -1,0 +1,30 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+const requestLogger = require('./middleware/requestLogger');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+
+const app = express();
+
+// Connect to MongoDB
+connectDB();
+
+// Middleware order: requestLogger, cors, express.json, routers, notFound, errorHandler
+app.use(requestLogger);
+app.use(cors());
+app.use(express.json());
+
+// Basic health check route for verifying server startup
+app.get('/api/v1/health', (req, res) => {
+  res.status(200).json({ success: true, message: 'SwiftParcel API is running' });
+});
+
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
